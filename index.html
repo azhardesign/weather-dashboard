@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <title>Weather Dashboard</title>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="sidebar__top-buttons">
+          <button
+            id="use-location"
+            class="sidebar__btn"
+            type="button"
+            aria-label="Use my location"
+            data-tooltip="Use my location"
+          >
+            <img src="icons/crosshair.svg" alt="" />
+          </button>
+
+          <button
+            id="locations"
+            class="sidebar__btn"
+            type="button"
+            aria-label="Nearby locations"
+            data-tooltip="Nearby locations"
+          >
+            <img src="icons/location.svg" alt="" />
+          </button>
+
+          <button
+            id="refresh-weather"
+            class="sidebar__btn"
+            type="button"
+            aria-label="Refresh weather"
+            data-tooltip="Refresh weather"
+          >
+            <img src="icons/refresh.svg" alt="" />
+          </button>
+
+          <button
+            id="open-settings"
+            class="sidebar__btn"
+            type="button"
+            aria-label="Settings"
+            data-tooltip="Settings"
+          >
+            <img src="icons/settings.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="sidebar__bottom-button">
+          <button
+            id="open-help"
+            class="sidebar__btn"
+            type="button"
+            aria-label="Help"
+            data-tooltip="Help"
+          >
+            <img src="icons/help.svg" alt="" />
+          </button>
+        </div>
+      </aside>
+
+      <div class="dashboard__content">
+        <header class="dashboard__header">
+          <div class="search-box">
+            <img src="icons/search.svg" alt="" />
+            <input
+              id="search"
+              type="search"
+              placeholder="Search your location"
+              aria-label="Search locations"
+              autocomplete="off"
+            />
+            <ul class="search-box__results"></ul>
+          </div>
+
+          <div class="user-profile">
+            <p class="user-profile__name">Mohammad Azharuddin</p>
+            <a
+              href="https://www.linkedin.com/in/mohammad-azharuddin-172b0022b?originalSubdomain=in"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            <a
+              href="https://azhardesign.github.io/portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Portfolio</a
+            >
+          </div>
+        </header>
+
+        <main class="dashboard__main">
+          <div class="dashboard__primary-column">
+            <section class="weather-card" aria-label="Current weather">
+              <div class="weather-card__overview">
+                <div class="weather-card__location">
+                  <img src="icons/location-dark.svg" alt="" />
+                  <h1 class="weather-card__location-name">Loading location…</h1>
+                </div>
+
+                <div class="weather-card__datetime">
+                  <p class="weather-card__time" id="local-time">4:30 PM</p>
+                  <p class="weather-card__date" id="local-date">
+                    Wednesday, 28 October 2026
+                  </p>
+                </div>
+
+                <div class="weather-card__temperatures">
+                  <p class="weather-card__current-temperature">24°C</p>
+                  <p class="weather-card__apparent-temperature">
+                    Feels like 25°C
+                  </p>
+                </div>
+              </div>
+
+              <div class="weather-card__details">
+                <div
+                  class="weather-card__unit-toggle"
+                  role="group"
+                  aria-label="Temperature unit"
+                >
+                  <button
+                    id="celsius-btn"
+                    class="weather-card__unit-button active"
+                    type="button"
+                    aria-label="Display temperature in Celsius"
+                    aria-pressed="true"
+                  >
+                    °C
+                  </button>
+                  <button
+                    id="fahrenheit-btn"
+                    class="weather-card__unit-button"
+                    type="button"
+                    aria-label="Display temperature in Fahrenheit"
+                    aria-pressed="false"
+                  >
+                    °F
+                  </button>
+                </div>
+
+                <div class="weather-card__condition">
+                  <img
+                    class="weather-card__icon"
+                    src="icons/weather.svg"
+                    alt=""
+                  />
+                  <p class="weather-card__description">Mainly clear</p>
+                </div>
+
+                <div class="weather-card__high-low">
+                  <p id="weather-high">High: 27°</p>
+                  <p id="weather-low">Low: 18°</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="forecast" aria-label="Weather forecast">
+              <div class="forecast__main">
+                <div
+                  class="forecast__view-toggle"
+                  role="group"
+                  aria-label="Forecast view"
+                >
+                  <button id="today-btn" type="button" aria-pressed="true">
+                    Today
+                  </button>
+                  <span aria-hidden="true">/</span>
+                  <button
+                    id="week-btn"
+                    class="inactive"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    Week
+                  </button>
+                </div>
+
+                <div class="forecast__temperature-panels">
+                  <div class="forecast__temperature-panel">
+                    <p>1 PM</p>
+                    <img src="icons/weather.svg" alt="" />
+                    <p>20°</p>
+                  </div>
+
+                  <div class="forecast__temperature-panel">
+                    <p>2 PM</p>
+                    <img src="icons/rain.svg" alt="" />
+                    <p>22°</p>
+                  </div>
+
+                  <div class="forecast__temperature-panel">
+                    <p>3 PM</p>
+                    <img src="icons/weather.svg" alt="" />
+                    <p>25°</p>
+                  </div>
+
+                  <div class="forecast__temperature-panel">
+                    <p>4 PM</p>
+                    <img src="icons/rain.svg" alt="" />
+                    <p>23°</p>
+                  </div>
+
+                  <div class="forecast__temperature-panel">
+                    <p>5 pm</p>
+                    <img src="icons/rain.svg" alt="" />
+                    <p>20°</p>
+                  </div>
+
+                  <div class="forecast__temperature-panel">
+                    <p>6 pm</p>
+                    <img src="icons/rain.svg" alt="" />
+                    <p>20°</p>
+                  </div>
+
+                  <div class="forecast__temperature-panel">
+                    <p>7 pm</p>
+                    <img src="icons/rain.svg" alt="" />
+                    <p>20°</p>
+                  </div>
+                </div>
+
+                <div class="forecast__tomorrow-card">
+                  <div class="forecast__tomorrow-info">
+                    <h2 class="forecast__tomorrow-title">Tomorrow</h2>
+                    <p id="tomorrow-description">Partly cloudy</p>
+                  </div>
+
+                  <p class="forecast__tomorrow-temperature">
+                    <span id="tomorrow-max-temp">28°</span
+                    ><span id="tomorrow-min-temp">/21°C</span>
+                  </p>
+
+                  <img id="tomorrow-icon" src="icons/cloudy.svg" alt="" />
+                </div>
+              </div>
+
+              <div class="forecast__daylight-card">
+                <div class="forecast__timing">
+                  <p class="forecast__time-heading">Sunrise</p>
+                  <div class="forecast__time-display">
+                    <p id="sunrise-time" class="forecast__time-value">6:05</p>
+                    <p class="forecast__time-meridiem">AM</p>
+                  </div>
+                </div>
+
+                <div class="forecast__timing">
+                  <p class="forecast__time-heading">Sunset</p>
+                  <div class="forecast__time-display">
+                    <p id="sunset-time" class="forecast__time-value">5:25</p>
+                    <p class="forecast__time-meridiem">PM</p>
+                  </div>
+                </div>
+
+                <div class="forecast__day-length">
+                  <p class="forecast__time-heading">Day Length</p>
+                  <p id="total-day-length" class="forecast__day-length-value">
+                    11 hr 20 min
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="dashboard__secondary-column">
+            <section class="highlights" aria-label="Weather highlights">
+              <h2>Today's Highlights</h2>
+
+              <div class="highlights__cards">
+                <div class="highlights__column">
+                  <div class="highlights__card">
+                    <h3>Visibility</h3>
+                    <img src="icons/eye.svg" alt="" />
+                    <div class="highlights__data">
+                      <p id="visibility-status">3 km</p>
+                      <p id="visibility-description">Moderate</p>
+                    </div>
+                  </div>
+
+                  <div class="highlights__card">
+                    <h3>Wind Status</h3>
+                    <p id="wind-speed" class="highlights__subheading">
+                      12 km/h
+                    </p>
+                    <img src="icons/wind.svg" alt="" />
+                    <div class="highlights__data">
+                      <p id="wind-direction">25°</p>
+                      <p id="wind-gusts">22 km/h</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="highlights__column">
+                  <div class="highlights__card">
+                    <h3>UV Index</h3>
+                    <img src="icons/sun.svg" alt="" />
+                    <div class="highlights__data">
+                      <p id="uv-status">5</p>
+                      <p id="uv-description">Moderate</p>
+                    </div>
+                  </div>
+
+                  <div class="highlights__card">
+                    <h3>Humidity</h3>
+                    <p id="humidity" class="highlights__subheading">65%</p>
+                    <img src="icons/humidity.svg" alt="" />
+                    <div class="highlights__data">
+                      <p id="dew-point">32°C</p>
+                      <p id="humidity-status">Oppressive</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="locations" aria-label="Nearby locations">
+              <div class="locations__header">
+                <h2>Nearby Locations</h2>
+                <button
+                  class="locations__overlay-btn"
+                  id="open-locations-overlay"
+                  type="button"
+                >
+                  Show More
+                  <img src="icons/arrow.svg" alt="" />
+                </button>
+              </div>
+
+              <div class="locations__cards">
+                <button class="locations__card" type="button">
+                  <span class="locations__temperature">20°C</span>
+
+                  <span class="locations__card-details">
+                    <span class="locations__card-info">
+                      <span class="locations__city">Bengaluru</span>
+                      <span class="locations__condition">Chances of rain</span>
+                    </span>
+
+                    <img class="locations__icon" src="icons/rain.svg" alt="" />
+                  </span>
+                </button>
+
+                <button class="locations__card" type="button">
+                  <span class="locations__temperature">27°C</span>
+
+                  <span class="locations__card-details">
+                    <span class="locations__card-info">
+                      <span class="locations__city">Mumbai</span>
+                      <span class="locations__condition">Sunny Day</span>
+                    </span>
+
+                    <img
+                      class="locations__icon"
+                      src="icons/weather.svg"
+                      alt=""
+                    />
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Locations overlay -->
+    <div
+      class="locations__overlay"
+      id="locations-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="locations-overlay-heading"
+      tabindex="-1"
+    >
+      <div class="locations__header">
+        <h2 id="locations-overlay-heading">Nearby Locations</h2>
+        <button
+          class="locations__overlay-btn"
+          id="close-locations-overlay"
+          type="button"
+        >
+          Close
+          <img src="icons/close.svg" alt="" />
+        </button>
+      </div>
+
+      <div class="locations__overlay-cards">
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">20°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Bengaluru</span>
+              <span class="locations__condition">Chances of rain</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/rain.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">32°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Mumbai</span>
+              <span class="locations__condition">Mainly clear</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/sun.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">20°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Bengaluru</span>
+              <span class="locations__condition">Chances of rain</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/rain.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">32°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Mumbai</span>
+              <span class="locations__condition">Mainly clear</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/sun.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">20°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Bengaluru</span>
+              <span class="locations__condition">Chances of rain</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/rain.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">32°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Mumbai</span>
+              <span class="locations__condition">Mainly clear</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/sun.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">20°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Bengaluru</span>
+              <span class="locations__condition">Chances of rain</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/rain.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">32°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Mumbai</span>
+              <span class="locations__condition">Mainly clear</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/sun.svg" alt="" />
+          </span>
+        </button>
+
+        <button class="locations__overlay-card" type="button">
+          <span class="locations__overlay-temperature">32°C</span>
+
+          <span class="locations__card-details">
+            <span class="locations__overlay-card-info">
+              <span class="locations__city">Mumbai</span>
+              <span class="locations__condition">Mainly clear</span>
+            </span>
+
+            <img class="locations__overlay-icon" src="icons/sun.svg" alt="" />
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings panel -->
+    <div
+      class="settings-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-panel-heading"
+      tabindex="-1"
+    >
+      <div class="settings-panel">
+        <div class="settings-panel__header">
+          <div class="settings-panel__title-group">
+            <img src="icons/settings.svg" alt="" />
+            <h2 id="settings-panel-heading">Settings</h2>
+          </div>
+
+          <button
+            class="settings-panel__close"
+            type="button"
+            aria-label="Close settings"
+          >
+            <img src="icons/close-panel.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="settings-panel__content">
+          <div class="settings-section">
+            <div class="settings-section__header">
+              <img src="icons/temperature.svg" alt="" />
+              <div class="settings-section__description">
+                <h3>Temperature Unit</h3>
+                <p>Choose how you want to see temperatures.</p>
+              </div>
+            </div>
+
+            <div class="settings-options">
+              <button
+                class="settings-option active"
+                data-unit="C"
+                type="button"
+                aria-pressed="true"
+              >
+                <span class="settings-option__unit">°C</span>
+                <span>Celsius</span>
+              </button>
+
+              <button
+                class="settings-option"
+                data-unit="F"
+                type="button"
+                aria-pressed="false"
+              >
+                <span class="settings-option__unit">°F</span>
+                <span>Fahrenheit</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section__header">
+              <img src="icons/calendar.svg" alt="" />
+              <div class="settings-section__description">
+                <h3>Forecast View</h3>
+                <p>Choose the forecast layout.</p>
+              </div>
+            </div>
+
+            <div class="settings-options">
+              <button
+                class="settings-option active"
+                data-view="today"
+                type="button"
+                aria-pressed="true"
+              >
+                <img src="icons/today.svg" alt="" />
+                <span>Today</span>
+              </button>
+
+              <button
+                class="settings-option"
+                data-view="week"
+                type="button"
+                aria-pressed="false"
+              >
+                <img src="icons/week.svg" alt="" />
+                <span>Week</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Panel -->
+    <div
+      class="help-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-panel__heading"
+      tabindex="-1"
+    >
+      <div class="help-panel">
+        <div class="help-panel__header">
+          <div class="help-panel__title-group">
+            <h2 id="help-panel__heading">Help & Support</h2>
+            <p>
+              Find answers and learn how to get the most out of the Weather
+              Dashboard.
+            </p>
+          </div>
+          <button
+            class="help-panel__close"
+            type="button"
+            aria-label="Close help"
+          >
+            <img src="icons/close-panel.svg" alt="" />
+          </button>
+        </div>
+
+        <ul class="help-options">
+          <li>
+            <button class="help-option" type="button" data-topic="guide">
+              <img src="icons/guide.svg" alt="" />
+              <div class="help-option__content">
+                <h3>How to use this website</h3>
+                <p>A quick guide to the main features</p>
+              </div>
+              <img src="icons/right-arrow.svg" alt="" />
+            </button>
+          </li>
+
+          <li>
+            <button class="help-option" type="button" data-topic="forecast">
+              <img src="icons/calendar.svg" alt="" />
+              <div class="help-option__content">
+                <h3>Forecast views</h3>
+                <p>Understand Today and Week views</p>
+              </div>
+              <img src="icons/right-arrow.svg" alt="" />
+            </button>
+          </li>
+
+          <li>
+            <button class="help-option" type="button" data-topic="temperature">
+              <img src="icons/temperature.svg" alt="" />
+              <div class="help-option__content">
+                <h3>Temperature units</h3>
+                <p>Switch between °C and °F</p>
+              </div>
+              <img src="icons/right-arrow.svg" alt="" />
+            </button>
+          </li>
+
+          <li>
+            <button class="help-option" type="button" data-topic="data">
+              <img src="icons/data.svg" alt="" />
+              <div class="help-option__content">
+                <h3>Data & accuracy</h3>
+                <p>Where the weather data comes from</p>
+              </div>
+              <img src="icons/right-arrow.svg" alt="" />
+            </button>
+          </li>
+
+          <li>
+            <button class="help-option" type="button" data-topic="about">
+              <img src="icons/about.svg" alt="" />
+              <div class="help-option__content">
+                <h3>About</h3>
+                <p>Learn more about this weather dashboard.</p>
+              </div>
+              <img src="icons/right-arrow.svg" alt="" />
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Help Info -->
+      <section class="help-info-overlay" aria-labelledby="help-info-title">
+        <div class="help-info__icon-group">
+          <div class="help-info__icon">
+            <img src="icons/calendar.svg" alt="" />
+          </div>
+          <button
+            class="help-info__close"
+            type="button"
+            aria-label="Close explanation"
+          >
+            <img src="icons/close-panel.svg" alt="" />
+          </button>
+        </div>
+        <h3 id="help-info-title">Forecast Views</h3>
+        <p id="help-info-description">
+          Switch between Today and Week to explore current conditions, hourly
+          weather, and the forecast for upcoming days.
+        </p>
+      </section>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
